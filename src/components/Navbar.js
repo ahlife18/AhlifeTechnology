@@ -4,7 +4,7 @@ function Navbar() {
   return (
     <nav style={styles.nav}>
       <Link to="/" style={styles.logoLink}>
-        <img src="/ahlife-logo.jpg" alt="Ahlife Technology" style={styles.logoImage} />
+        <img src="/ahlife-logo.jpg"style={styles.logoImage} />
         <span style={styles.logoText}>AHLIFE TECHNOLOGY</span>
       </Link>
       <div style={styles.links}>
