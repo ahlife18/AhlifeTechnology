@@ -11,6 +11,7 @@ function Contact() {
         <div style={styles.info}>
           <p><strong>📧 Email:</strong> hello@ahlivetech.com</p>
           <p><strong>📍 Location:</strong> Ibadan, Nigeria</p>
+          <p><strong> Phone:</strong> +234(081)0849 1093</p>
         </div>
         <a href="mailto:hello@ahlivetech.com" style={styles.cta}>Send a Message →</a>
       </div>
