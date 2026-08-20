@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 function Navbar() {
   return (
     <nav style={styles.nav}>
-      <Link to="/" style={styles.logo}>
-        <img src="/ahlife-logo.jpeg" alt="AHLIFE Technology" style={styles.logoImage} />
+      <Link to="/" style={styles.logoLink}>
+        <img src="/ahlive-logo.jpg" alt="Ahlife Technology" style={styles.logoImage} />
+        <span style={styles.logoText}>AHLIFE Technology</span>
       </Link>
       <div style={styles.links}>
         <Link to="/" style={styles.link}>Home</Link>
@@ -27,14 +28,23 @@ const styles = {
     color: '#fff',
     fontFamily: 'Inter, sans-serif'
   },
-  logo: {
-    fontSize: '1.5rem',
-    fontWeight: '700',
-    color: '#fff',
-    textDecoration: 'none',
+  logoLink: {
     display: 'flex',
     alignItems: 'center',
-    gap: '10px'
+    gap: '12px',           /* Space between the logo and the text */
+    textDecoration: 'none',
+    color: '#fff'
+  },
+  logoImage: {
+    height: '50px',
+    width: 'auto',
+    objectFit: 'contain'
+  },
+  logoText: {
+    fontSize: '1.5rem',
+    fontWeight: '700',
+    fontFamily: 'Inter, sans-serif',
+    color: '#fff'
   },
   links: {
     display: 'flex',
@@ -45,11 +55,6 @@ const styles = {
     textDecoration: 'none',
     fontWeight: '500',
     transition: 'opacity 0.3s'
-  },
-  logoImage: {
-    height: '50px',        // Adjust this to make it bigger or smaller
-    width: 'auto',
-    objectFit: 'contain'
   }
 };
 
