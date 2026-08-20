@@ -4,11 +4,11 @@ function Navbar() {
   return (
     <nav style={styles.nav}>
       <Link to="/" style={styles.logo}>
-        <img src="/ahlife-logo.jpg" alt="AHLIFE Technology" style={styles.logoImage} />
+        <img src="/ahlife-logo.jpeg" alt="AHLIFE Technology" style={styles.logoImage} />
       </Link>
       <div style={styles.links}>
         <Link to="/" style={styles.link}>Home</Link>
-        <Link to="/about" style={styles.link}>About</Link> {/* ✅ New Link */}
+        <Link to="/about" style={styles.link}>About</Link>
         <Link to="/services" style={styles.link}>Services</Link>
         <Link to="/case-studies" style={styles.link}>Case Studies</Link>
         <Link to="/contact" style={styles.link}>Contact</Link>
@@ -36,10 +36,6 @@ const styles = {
     alignItems: 'center',
     gap: '10px'
   },
-  logoIcon: {
-    color: '#00A8B5',
-    fontSize: '1.8rem'
-  },
   links: {
     display: 'flex',
     gap: '2rem'
@@ -50,7 +46,7 @@ const styles = {
     fontWeight: '500',
     transition: 'opacity 0.3s'
   },
-    logoImage: {
+  logoImage: {
     height: '50px',        // Adjust this to make it bigger or smaller
     width: 'auto',
     objectFit: 'contain'
