@@ -4,7 +4,7 @@ function Navbar() {
   return (
     <nav style={styles.nav}>
       <Link to="/" style={styles.logo}>
-        <span style={styles.logoIcon}>✦</span> Ahlive Technology
+        <img src="/ahlive-logo.jpg" alt="Ahlive Technology Logo" style={styles.logoImage} />
       </Link>
       <div style={styles.links}>
         <Link to="/" style={styles.link}>Home</Link>
@@ -49,6 +49,11 @@ const styles = {
     textDecoration: 'none',
     fontWeight: '500',
     transition: 'opacity 0.3s'
+  },
+    logoImage: {
+    height: '50px',        // Adjust this to make it bigger or smaller
+    width: 'auto',
+    objectFit: 'contain'
   }
 };
 

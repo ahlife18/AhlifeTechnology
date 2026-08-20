@@ -2,12 +2,12 @@ import { motion } from 'framer-motion';
 
 function Services() {
   const services = [
-    { title: 'Custom Software', desc: 'Fintech, EdTech, Logistics, and internal business tools built for your exact workflow.' },
-    { title: 'Websites & E-commerce', desc: 'Lightning-fast websites and online stores with local payment integration (Paystack/Flutterwave).' },
-    { title: 'SaaS Product Engineering', desc: 'From MVP to scale. We design, build, and help you productize your ideas.' },
-    { title: 'UI/UX Design', desc: 'User-centered design that reduces friction and increases conversion.' },
-    { title: 'API Development', desc: 'Connect your stack with secure, documented REST and GraphQL APIs.' },
-    { title: 'DevOps & Scaling', desc: 'We host, monitor, and scale your applications with 99.9% uptime SLA.' }
+    { title: '🛃 Custom Software', desc: 'Fintech, EdTech, Logistics, and internal business tools built for your exact workflow.' },
+    { title: '🌐 Websites & E-commerce', desc: 'Lightning-fast websites and online stores with local payment integration (Paystack/Flutterwave).' },
+    { title: '✨ SaaS Product Engineering', desc: 'From MVP to scale. We design, build, and help you productize your ideas.' },
+    { title: '🎨 UI/UX Design', desc: 'User-centered design that reduces friction and increases conversion.' },
+    { title: '🔐 API Development', desc: 'Connect your stack with secure, documented REST and GraphQL APIs.' },
+    { title: '🧑‍💻 DevOps & Scaling', desc: 'We host, monitor, and scale your applications with 99.9% uptime SLA.' }
   ];
 
   return (
