@@ -16,7 +16,7 @@ function About() {
         animate={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.8 }}
       >
-        <h1 style={styles.title}>About Ahlive Technology</h1>
+        <h1 style={styles.title}>About Ahlife Technology</h1>
         <p style={styles.subtitle}>
           Building Software That Grows With You.
         </p>

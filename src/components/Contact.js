@@ -9,11 +9,11 @@ function Contact() {
           We are one call or email away.
         </p>
         <div style={styles.info}>
-          <p><strong>📧 Email:</strong> hello@ahlivetech.com</p>
+          <p><strong>📧 Email:</strong> hello@ahlifetech.com</p>
           <p><strong>📍 Location:</strong> Ibadan, Nigeria</p>
           <p><strong>☎️ Phone:</strong> +234(081)08491093</p>
         </div>
-        <a href="mailto:hello@ahlivetech.com" style={styles.cta}>Send a Message →</a>
+        <a href="mailto:hello@ahlifetech.com" style={styles.cta}>Send a Message →</a>
       </div>
     </div>
   );
