@@ -13,7 +13,7 @@ function Home() {
           Building Software That <span style={{ color: '#00A8B5' }}>Grows With You</span>
         </h1>
         <p style={styles.subtitle}>
-          AHLIFE Technology is a Nigerian product engineering company.<br />
+          AHLIFE TECHNOLOGY is a Nigerian product engineering company.<br />
           We build custom software that makes businesses faster, more profitable, and easier to run.
         </p>
         <a href="/contact" style={styles.cta}>Start Your Project →</a>
