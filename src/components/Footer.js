@@ -17,14 +17,11 @@ function Footer() {
         <div style={styles.contactSection}>
           {/* ✅ FIXED: Emojis and text on the same line */}
           <p style={styles.contactText}>
-            <span style={styles.icon}>📧</span> hello@ahlifetech.com
-          </p>
+            <span style={styles.icon}>📧</span> hello@ahlifetech.com</p>
           <p style={styles.contactText}>
-            <span style={styles.icon}>📞</span> +234 810 491 093
-          </p>
+            <span style={styles.icon}>📞</span> +234 810 491 093</p>
           <p style={styles.contactText}>
-            <span style={styles.icon}>📍</span> Ibadan, Nigeria
-          </p>
+            <span style={styles.icon}>📍</span> Ibadan, Nigeria</p>
         </div>
       </div>
       <div style={styles.copyright}>
