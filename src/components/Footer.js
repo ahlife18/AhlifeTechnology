@@ -5,7 +5,7 @@ function Footer() {
     <footer style={styles.footer}>
       <div style={styles.container}>
         <div style={styles.brandSection}>
-          <h3 style={styles.brandName}>Ahlife Technology</h3>
+          <h3 style={styles.brandName}>AHLIFE TECHNOLOGY</h3>
           <p style={styles.brandDesc}>Building software that grows with you.</p>
         </div>
         <div style={styles.linkSection}>
@@ -16,8 +16,8 @@ function Footer() {
         </div>
         <div style={styles.contactSection}>
           <p style={styles.contactText}>📧 hello@ahlifetech.com</p>
-          <p style={styles.contactText}>📞 +234 810 491 093</p>
-          <p style={styles.contactText}>📍 Ibadan, Nigeria</p>
+          <p style={styles.contactText}>📞 +234 810 491 093    </p>
+          <p style={styles.contactText}>📍 Ibadan, Nigeria     </p>
         </div>
       </div>
       <div style={styles.copyright}>
