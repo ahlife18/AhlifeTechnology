@@ -5,7 +5,7 @@ function Footer() {
     <footer style={styles.footer}>
       <div style={styles.container}>
         <div style={styles.brandSection}>
-          <h3 style={styles.brandName}>AHLIFE TECHNOLOGY</h3>
+          <h3 style={styles.brandName}>Ahlife Technology</h3>
           <p style={styles.brandDesc}>Building software that grows with you.</p>
         </div>
         <div style={styles.linkSection}>
@@ -15,9 +15,16 @@ function Footer() {
           <Link to="/case-studies" style={styles.link}>Case Studies</Link>
         </div>
         <div style={styles.contactSection}>
-          <p style={styles.contactText}>📧 hello@ahlifetech.com</p>
-          <p style={styles.contactText}>📞 +234 810 491 093    </p>
-          <p style={styles.contactText}>📍 Ibadan, Nigeria     </p>
+          {/* ✅ FIXED: Emojis and text on the same line */}
+          <p style={styles.contactText}>
+            <span style={styles.icon}>📧</span> hello@ahlifetech.com
+          </p>
+          <p style={styles.contactText}>
+            <span style={styles.icon}>📞</span> +234 810 491 093
+          </p>
+          <p style={styles.contactText}>
+            <span style={styles.icon}>📍</span> Ibadan, Nigeria
+          </p>
         </div>
       </div>
       <div style={styles.copyright}>
@@ -34,7 +41,7 @@ const styles = {
     color: '#fff',
     fontFamily: 'Inter, sans-serif',
     padding: '2rem 0 0 0',
-    marginTop: 'auto' /* Pushes footer to bottom */
+    marginTop: 'auto'
   },
   container: {
     display: 'flex',
@@ -75,7 +82,15 @@ const styles = {
   contactText: {
     fontSize: '0.9rem',
     opacity: 0.8,
-    marginBottom: '0.3rem'
+    marginBottom: '0.3rem',
+    display: 'flex',         /* ✅ Uses flexbox to align items */
+    alignItems: 'center',    /* ✅ Centers them vertically */
+    justifyContent: 'flex-end', /* ✅ Aligns to the right */
+    gap: '8px'               /* ✅ Space between emoji and text */
+  },
+  icon: {
+    fontSize: '0.9rem',
+    lineHeight: '1'
   },
   copyright: {
     textAlign: 'center',
