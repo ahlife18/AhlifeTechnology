@@ -15,18 +15,18 @@ function Footer() {
           <Link to="/case-studies" style={styles.link}>Case Studies</Link>
         </div>
         <div style={styles.contactSection}>
-          {/* ✅ PERFECT ALIGNMENT USING FLEX + NOWRAP */}
-          <div style={styles.contactLine}>
-            <span style={styles.icon}>📧</span>
-            <span style={styles.contactLabel}>hello@ahlifetech.com</span>
+          {/* ✅ BULLETPROOF ALIGNMENT - NO FLEXBOX NEEDED */}
+          <div style={styles.contactRow}>
+            <span style={styles.iconLeft}>📧</span>
+            <span style={styles.textRight}>hello@ahlifetech.com</span>
           </div>
-          <div style={styles.contactLine}>
-            <span style={styles.icon}>📞</span>
-            <span style={styles.contactLabel}>+234 810 491 093</span>
+          <div style={styles.contactRow}>
+            <span style={styles.iconLeft}>📞</span>
+            <span style={styles.textRight}>+234 810 491 093</span>
           </div>
-          <div style={styles.contactLine}>
-            <span style={styles.icon}>📍</span>
-            <span style={styles.contactLabel}>Ibadan, Nigeria</span>
+          <div style={styles.contactRow}>
+            <span style={styles.iconLeft}>📍</span>
+            <span style={styles.textRight}>Ibadan, Nigeria</span>
           </div>
         </div>
       </div>
@@ -82,23 +82,21 @@ const styles = {
     textAlign: 'right',
     minWidth: '200px'
   },
-  contactLine: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    gap: '10px',
+  contactRow: {
+    position: 'relative', // ✅ This is key
+    display: 'block',     // ✅ No flexbox needed
     marginBottom: '0.5rem',
     fontSize: '0.9rem',
     opacity: 0.8,
-    whiteSpace: 'nowrap' // ✅ Prevents text from breaking onto next line
+    textAlign: 'left'     // ✅ Always left-aligns the row
   },
-  icon: {
-    fontSize: '1rem',
-    lineHeight: '1',
-    flexShrink: 0 // ✅ Prevents emoji from shrinking
+  iconLeft: {
+    display: 'inline-block', // ✅ Inline-block keeps things on one line
+    width: '25px',
+    textAlign: 'center'
   },
-  contactLabel: {
-    lineHeight: '1.2'
+  textRight: {
+    display: 'inline-block'  // ✅ Inline-block keeps things on one line
   },
   copyright: {
     textAlign: 'center',
