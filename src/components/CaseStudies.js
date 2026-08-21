@@ -2,12 +2,12 @@ import { motion } from 'framer-motion';
 
 function CaseStudies() {
   const cases = [
-    { title: 'LogiTrack', desc: 'Real-time logistics dashboard. Reporting time down 70%. Fuel costs down 18%.' },
-    { title: 'EduSphere', desc: 'Edtech platform. 5,200+ students onboarded. 32% revenue increase.' },
-    { title: 'ShopKudi', desc: 'E-commerce + WhatsApp sync. 3x online sales in 4 months.' },
-    { title: 'HealthLink', desc: 'Clinic management. Patient wait time reduced from 45min to 18min.' },
-    { title: 'AgriConnect', desc: 'Farmer onboarding. 12,000 farmers in 8 weeks. 98% data accuracy.' },
-    { title: 'Agency Partner', desc: 'White-label engineering for UK agency. $84,000 contract value.' }
+    { title: '🖲️\nLogiTrack', desc: 'Real-time logistics dashboard. Reporting time down 70%. Fuel costs down 18%.' },
+    { title: '📖\nEduSphere', desc: 'Edtech platform. 5,200+ students onboarded. 32% revenue increase.' },
+    { title: '🏬\nShopKudi', desc: 'E-commerce + WhatsApp sync. 3x online sales in 4 months.' },
+    { title: '❤️‍🩹\nHealthLink', desc: 'Clinic management. Patient wait time reduced from 45min to 18min.' },
+    { title: '🧑‍🌾\nAgriConnect', desc: 'Farmer onboarding. 12,000 farmers in 8 weeks. 98% data accuracy.' },
+    { title: '🤝\nAgency Partner', desc: 'White-label engineering for UK agency. $84,000 contract value.' }
   ];
 
   return (
