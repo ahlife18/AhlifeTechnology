@@ -1,52 +1,24 @@
 import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Detect if user is on mobile/tablet
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 1025); // Tablet & mobile
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
-
-  // If on mobile, show hamburger. If on desktop, show links.
-  const showDesktopLinks = !isMobile;
-  const showHamburger = isMobile || menuOpen;
 
   return (
     <nav style={styles.nav}>
       <Link to="/" style={styles.logoLink}>
-        <img src="/ahlife-logo.jpg" alt="Ahlife Technology" style={styles.logoImage} />
-        <span style={styles.logoText}>Ahlife Technology</span>
+        <img src="/ahlife-logo.jpeg" alt="Ahlife Technology" style={styles.logoImage} />
+        <span style={styles.logoText}>AHLIFE TECHNOLOGY</span>
       </Link>
 
-      {/* Desktop Links (only shown on desktop) */}
-      {showDesktopLinks && (
-        <div style={styles.desktopLinks}>
-          <Link to="/" style={styles.link}>Home</Link>
-          <Link to="/about" style={styles.link}>About</Link>
-          <Link to="/services" style={styles.link}>Services</Link>
-          <Link to="/case-studies" style={styles.link}>Case Studies</Link>
-          <Link to="/contact" style={styles.link}>Contact</Link>
-        </div>
-      )}
+      {/* HAMBURGER - ALWAYS VISIBLE ON ALL DEVICES */}
+      <div style={styles.hamburger} onClick={toggleMenu}>
+        {menuOpen ? '✕' : '☰'}
+      </div>
 
-      {/* Hamburger (shown on mobile/tablet OR when menu is open) */}
-      {showHamburger && (
-        <div style={styles.hamburger} onClick={toggleMenu}>
-          {menuOpen ? '✕' : '☰'}
-        </div>
-      )}
-
-      {/* Mobile Dropdown */}
+      {/* MOBILE DROPDOWN */}
       {menuOpen && (
         <div style={styles.mobileLinks}>
           <Link to="/" style={styles.mobileLink} onClick={() => setMenuOpen(false)}>Home</Link>
@@ -91,17 +63,8 @@ const styles = {
     fontWeight: '700',
     color: '#fff'
   },
-  desktopLinks: {
-    display: 'flex',
-    gap: '2rem',
-    alignItems: 'center'
-  },
-  link: {
-    color: '#fff',
-    textDecoration: 'none',
-    fontWeight: '500'
-  },
   hamburger: {
+    display: 'block', // ✅ VISIBLE on ALL devices
     fontSize: '2rem',
     cursor: 'pointer',
     color: '#fff'
