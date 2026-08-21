@@ -13,8 +13,8 @@ function Navbar() {
         <span style={styles.logoText}>AHLIFE TECHNOLOGY</span>
       </Link>
 
-      {/* Desktop Links (Hidden on Mobile) */}
-      <div style={styles.desktopLinks}>
+      {/* DESKTOP LINKS */}
+      <div className="desktop-links" style={styles.desktopLinks}>
         <Link to="/" style={styles.link}>Home</Link>
         <Link to="/about" style={styles.link}>About</Link>
         <Link to="/services" style={styles.link}>Services</Link>
@@ -22,12 +22,12 @@ function Navbar() {
         <Link to="/contact" style={styles.link}>Contact</Link>
       </div>
 
-      {/* Mobile Hamburger Menu */}
-      <div style={styles.hamburger} onClick={toggleMenu}>
+      {/* MOBILE HAMBURGER */}
+      <div className="hamburger" style={styles.hamburger} onClick={toggleMenu}>
         {menuOpen ? '✕' : '☰'}
       </div>
 
-      {/* Mobile Dropdown Links */}
+      {/* MOBILE DROPDOWN */}
       {menuOpen && (
         <div style={styles.mobileLinks}>
           <Link to="/" style={styles.mobileLink} onClick={() => setMenuOpen(false)}>Home</Link>
@@ -72,7 +72,6 @@ const styles = {
     fontWeight: '700',
     color: '#fff'
   },
-  // Desktop Links (hidden on mobile)
   desktopLinks: {
     display: 'flex',
     gap: '2rem',
@@ -84,14 +83,12 @@ const styles = {
     fontWeight: '500',
     transition: 'opacity 0.3s'
   },
-  // Hamburger (hidden on desktop)
   hamburger: {
     display: 'none',
     fontSize: '2rem',
     cursor: 'pointer',
     color: '#fff'
   },
-  // Mobile Dropdown
   mobileLinks: {
     position: 'absolute',
     top: '100%',
@@ -102,8 +99,7 @@ const styles = {
     flexDirection: 'column',
     padding: '1.5rem 2.5rem',
     gap: '1rem',
-    boxShadow: '0 10px 20px rgba(0,0,0,0.2)',
-    animation: 'fadeIn 0.3s ease'
+    boxShadow: '0 10px 20px rgba(0,0,0,0.2)'
   },
   mobileLink: {
     color: '#fff',
@@ -113,23 +109,5 @@ const styles = {
     borderBottom: '1px solid rgba(255,255,255,0.1)'
   }
 };
-
-// Add CSS for mobile responsiveness
-const styleTag = document.createElement('style');
-styleTag.innerHTML = `
-  @media (max-width: 768px) {
-    .desktopLinks {
-      display: none !important;
-    }
-    .hamburger {
-      display: block !important;
-    }
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-`;
-document.head.appendChild(styleTag);
 
 export default Navbar;
