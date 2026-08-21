@@ -9,11 +9,11 @@ function Navbar() {
   return (
     <nav style={styles.nav}>
       <Link to="/" style={styles.logoLink}>
-        <img src="/ahlife-logo.jpeg" alt="Ahlife Technology" style={styles.logoImage} />
-        <span style={styles.logoText}>AHLIFE TECHNOLOGY</span>
+        <img src="/ahlife-logo.jpg" alt="Ahlife Technology" style={styles.logoImage} />
+        <span style={styles.logoText}>Ahlife Technology</span>
       </Link>
 
-      {/* DESKTOP LINKS */}
+      {/* DESKTOP LINKS - hidden on mobile, shown on desktop */}
       <div className="desktop-links" style={styles.desktopLinks}>
         <Link to="/" style={styles.link}>Home</Link>
         <Link to="/about" style={styles.link}>About</Link>
@@ -22,12 +22,12 @@ function Navbar() {
         <Link to="/contact" style={styles.link}>Contact</Link>
       </div>
 
-      {/* MOBILE HAMBURGER */}
+      {/* HAMBURGER - shown on ALL devices (including desktop!) */}
       <div className="hamburger" style={styles.hamburger} onClick={toggleMenu}>
         {menuOpen ? '✕' : '☰'}
       </div>
 
-      {/* MOBILE DROPDOWN */}
+      {/* MOBILE DROPDOWN - only shows when menu is open */}
       {menuOpen && (
         <div style={styles.mobileLinks}>
           <Link to="/" style={styles.mobileLink} onClick={() => setMenuOpen(false)}>Home</Link>
@@ -80,14 +80,14 @@ const styles = {
   link: {
     color: '#fff',
     textDecoration: 'none',
-    fontWeight: '500',
-    transition: 'opacity 0.3s'
+    fontWeight: '500'
   },
   hamburger: {
-    display: 'none',
+    display: 'none', // This will be overridden by CSS to show on ALL devices
     fontSize: '2rem',
     cursor: 'pointer',
-    color: '#fff'
+    color: '#fff',
+    zIndex: 1001
   },
   mobileLinks: {
     position: 'absolute',
@@ -99,7 +99,8 @@ const styles = {
     flexDirection: 'column',
     padding: '1.5rem 2.5rem',
     gap: '1rem',
-    boxShadow: '0 10px 20px rgba(0,0,0,0.2)'
+    boxShadow: '0 10px 20px rgba(0,0,0,0.2)',
+    zIndex: 1000
   },
   mobileLink: {
     color: '#fff',

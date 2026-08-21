@@ -1,5 +1,5 @@
 /* ==========================================
-   AHLIFE TECHNOLOGY - GLOBAL STYLES
+   AHLIFE TECHNOLOGY - GLOBAL STYLES (BULLETPROOF)
    ========================================== */
 * {
   box-sizing: border-box;
@@ -10,7 +10,7 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  overflow-x: hidden; /* Prevents horizontal scrolling */
+  overflow-x: hidden;
   background: #F7F8FA;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -18,27 +18,38 @@ body {
 #root {
   width: 100%;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
-main, .container, .page-container, .hero, .stats {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
+/* Force all page containers to be 100% width */
+main, .container, .page-container, .hero, .stats, .content, .grid, .card,
+.services-container, .about-container, .case-studies-container, .contact-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  margin: 0 auto !important;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* --- MOBILE RESPONSIVE OVERRIDE (ALL DEVICES) --- */
-@media (max-width: 768px) {
+/* Hide desktop links on ALL mobile/tablet widths */
+@media (max-width: 1024px) {
   .desktop-links {
     display: none !important;
   }
   .hamburger {
     display: block !important;
+  }
+}
+
+/* Show hamburger on ALL devices (including desktop) */
+.hamburger {
+  display: block !important;
+}
+
+@media (min-width: 1025px) {
+  .desktop-links {
+    display: flex !important;
+  }
+  .hamburger {
+    display: none !important;
   }
 }
