@@ -30,7 +30,9 @@ function About() {
       >
         <h2 style={styles.sectionTitle}>Our Mission</h2>
         <p style={styles.text}>
-          To empower African businesses with custom software that drives efficiency, revenue, and jobs.
+          At Ahlife Technology, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
+
+          We exist to bridge the gap between raw ideas and operational excellence. We don't just build websites or mobile apps; we build digital infrastructure that transforms how businesses think, operate, and grow. From a single corner shop in Ibadan to a logistics fleet in Lagos, our goal is to provide software that not only solves today's problems but anticipates tomorrow's opportunities. We are committed to delivering technology that is fast, secure, and deeply aligned with the unique cultural and operational realities of the African market.
         </p>
       </motion.div>
 
@@ -42,7 +44,9 @@ function About() {
       >
         <h2 style={styles.sectionTitle}>Our Vision</h2>
         <p style={styles.text}>
-          To be the most trusted product engineering partner in Africa by 2030.
+          To be the most trusted product engineering partner in Africa by 2030. We envision a future where African businesses no longer depend on foreign software that fails to understand local nuances. Instead, we see a thriving ecosystem of homegrown tech companies built on software engineered right here on the continent.
+
+          We see a future where a founder in Abuja can launch a SaaS product that serves users in London, Nairobi, and New York without leaving their desk. We see a generation of entrepreneurs who view technology as their greatest competitive advantage, not as a cost center. We see a continent where innovation is not imported but exported. By 2030, Ahlife Technology will not just be a company; we will be a movement that has sparked a new era of digital entrepreneurship across Africa and beyond.
         </p>
       </motion.div>
 
