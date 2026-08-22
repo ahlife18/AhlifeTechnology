@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 function CaseStudies() {
   const cases = [
-    { title: 'LogiTrack', icon: '💻', label: 'LogiTrack', desc: 'Real-time logistics dashboard. Reporting time down 70%. Fuel costs down 18%.' },
+    { title: '🖲️\nLogiTrack', desc: 'Real-time logistics dashboard. Reporting time down 70%. Fuel costs down 18%.' },
     { title: '📖\nEduSphere', desc: 'Edtech platform. 5,200+ students onboarded. 32% revenue increase.' },
     { title: '🏬\nShopKudi', desc: 'E-commerce + WhatsApp sync. 3x online sales in 4 months.' },
     { title: '❤️‍🩹\nHealthLink', desc: 'Clinic management. Patient wait time reduced from 45min to 18min.' },
