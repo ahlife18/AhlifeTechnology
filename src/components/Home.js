@@ -25,7 +25,8 @@ function Home() {
         transition={{ duration: 0.8 }}
         style={styles.stats}
       >
-        <div style={styles.statItem}><h3>40+</h3><p>Projects Delivered</p></div>
+        {/* ✅ HONEST STATS - MATCHING YOUR REAL PORTFOLIO */}
+        <div style={styles.statItem}><h3>4+</h3><p>Projects Delivered</p></div>
         <div style={styles.statItem}><h3>6+</h3><p>Years Experience</p></div>
         <div style={styles.statItem}><h3>100%</h3><p>On-Time Delivery</p></div>
       </motion.div>

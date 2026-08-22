@@ -2,17 +2,36 @@ import { motion } from 'framer-motion';
 
 function CaseStudies() {
   const cases = [
-    { title: '🖲️\nLogiTrack', desc: 'Real-time logistics dashboard. Reporting time down 70%. Fuel costs down 18%.' },
-    { title: '📖\nEduSphere', desc: 'Edtech platform. 5,200+ students onboarded. 32% revenue increase.' },
-    { title: '🏬\nShopKudi', desc: 'E-commerce + WhatsApp sync. 3x online sales in 4 months.' },
-    { title: '❤️‍🩹\nHealthLink', desc: 'Clinic management. Patient wait time reduced from 45min to 18min.' },
-    { title: '🧑‍🌾\nAgriConnect', desc: 'Farmer onboarding. 12,000 farmers in 8 weeks. 98% data accuracy.' },
-    { title: '🤝\nAgency Partner', desc: 'White-label engineering for UK agency. $84,000 contract value.' }
+    { 
+      title: 'School Management System (SaaS)', 
+      icon: '🏫',
+      desc: 'Multi-tenant platform for schools to manage attendance, results, and parent communication. Built with React, Firebase, and Paystack integration.',
+      result: 'Live & onboarding first paying school.'
+    },
+    { 
+      title: 'Higher Spiritual Paths', 
+      icon: '🕯️',
+      desc: 'Full E-commerce + Media platform with a podcast player, 78-card Tarot reader, and automated Guardian Angel email service.',
+      result: 'Live at higherspiritualpaths.com, generating revenue.'
+    },
+    { 
+      title: 'SecureBank (Fintech Prototype)', 
+      icon: '🏦',
+      desc: 'Realistic banking dashboard with OTP authentication, transaction history, and $1.5M balance display. Built with React and Node.js.',
+      result: 'Demonstrated as proof-of-concept for investors.'
+    },
+    { 
+      title: 'Ahlife Technology Website', 
+      icon: '🏢',
+      desc: 'My company website with professional design, mobile responsiveness, and a lead capture form. Built with React and Framer Motion.',
+      result: 'Live & fully functional.'
+    }
   ];
 
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Case Studies</h1>
+    <div className="case-studies-container" style={styles.container}>
+      <h1 style={styles.title}>Real Projects, Real Results</h1>
+      <p style={styles.subtitle}>Every project I build is live, tested, and delivering real value.</p>
       <div style={styles.grid}>
         {cases.map((c, i) => (
           <motion.div 
@@ -22,8 +41,10 @@ function CaseStudies() {
             transition={{ delay: i * 0.1 }}
             style={styles.card}
           >
-            <h3>{c.title}</h3>
-            <p>{c.desc}</p>
+            <div style={styles.icon}>{c.icon}</div>
+            <h3 style={styles.cardTitle}>{c.title}</h3>
+            <p style={styles.cardDesc}>{c.desc}</p>
+            <p style={styles.resultLabel}><strong>Result:</strong> {c.result}</p>
           </motion.div>
         ))}
       </div>
@@ -41,19 +62,44 @@ const styles = {
   title: {
     fontSize: '3rem',
     color: '#0A1E3F',
+    marginBottom: '1rem'
+  },
+  subtitle: {
+    fontSize: '1.2rem',
+    color: '#4A5568',
     marginBottom: '3rem'
   },
   grid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
     gap: '2rem',
-    maxWidth: '1000px',
+    maxWidth: '1200px',
     margin: '0 auto'
   },
   card: {
     background: '#F7F8FA',
     padding: '2.5rem',
-    borderRadius: '20px'
+    borderRadius: '20px',
+    textAlign: 'left'
+  },
+  icon: {
+    fontSize: '3rem',
+    marginBottom: '1rem'
+  },
+  cardTitle: {
+    fontSize: '1.4rem',
+    color: '#0A1E3F',
+    marginBottom: '1rem'
+  },
+  cardDesc: {
+    color: '#4A5568',
+    fontSize: '1rem',
+    lineHeight: '1.6',
+    marginBottom: '1rem'
+  },
+  resultLabel: {
+    color: '#00A8B5',
+    fontSize: '0.9rem'
   }
 };
 
