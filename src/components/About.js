@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 
 function About() {
   const values = [
-    "Craft: We ship code and designs we are proud of. No shortcuts.",
-    "Ownership: Your business problem becomes our problem.",
-    "Speed + Quality: We move fast without breaking things.",
+    "Craft: I ship code and designs I am proud of. No shortcuts.",
+    "Ownership: Your business problem becomes my problem.",
+    "Speed + Quality: I move fast without breaking things.",
     "Radical Transparency: Weekly demos, clear pricing, no surprises.",
-    "Impact First: If it doesn't move a business metric, we don't build it."
+    "Impact First: If it doesn't move a business metric, I don't build it."
   ];
 
   return (
@@ -16,10 +16,8 @@ function About() {
         animate={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.8 }}
       >
-        <h1 style={styles.title}>About Ahlife Technology</h1>
-        <p style={styles.subtitle}>
-          Building Software That Grows With You.
-        </p>
+        <h1 style={styles.title}>About AHLIFE TECHNOLOGY</h1>
+        <p style={styles.subtitle}>Building Software That Grows With You.</p>
       </motion.div>
 
       <motion.div 
@@ -28,7 +26,23 @@ function About() {
         transition={{ duration: 0.6 }}
         style={styles.card}
       >
-        <h2 style={styles.sectionTitle}>Our Mission</h2>
+        <h2 style={styles.sectionTitle}>My Story</h2>
+        <p style={styles.text}>
+          I started AHLIFE TECHNOLOGY because I saw a gap: African businesses need software that 
+          actually works for them, not just "off-the-shelf" tools that don't understand their realities. 
+          I am a full-stack developer with 6+ years of experience building custom platforms for clients 
+          across Nigeria and beyond. From school management systems to banking prototypes to 
+          e-commerce platforms, I have built real, live, working software.
+        </p>
+      </motion.div>
+
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }} 
+        whileInView={{ opacity: 1, y: 0 }} 
+        transition={{ duration: 0.6, delay: 0.1 }}
+        style={styles.card}
+      >
+        <h2 style={styles.sectionTitle}>My Mission</h2>
         <p style={styles.text}>
           At Ahlife Technology, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
 
@@ -39,10 +53,10 @@ function About() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }} 
         whileInView={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.6, delay: 0.1 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
         style={styles.card}
       >
-        <h2 style={styles.sectionTitle}>Our Vision</h2>
+        <h2 style={styles.sectionTitle}>My Vision</h2>
         <p style={styles.text}>
           To be the most trusted product engineering partner in Africa by 2030. We envision a future where African businesses no longer depend on foreign software that fails to understand local nuances. Instead, we see a thriving ecosystem of homegrown tech companies built on software engineered right here on the continent.
 
@@ -53,10 +67,10 @@ function About() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }} 
         whileInView={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.6, delay: 0.2 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
         style={styles.card}
       >
-        <h2 style={styles.sectionTitle}>Our Core Values</h2>
+        <h2 style={styles.sectionTitle}>My Core Values</h2>
         <ul style={styles.list}>
           {values.map((val, i) => (
             <li key={i} style={styles.listItem}>{val}</li>
@@ -73,7 +87,8 @@ const styles = {
     background: '#F7F8FA',
     fontFamily: 'Inter, sans-serif',
     textAlign: 'center',
-    minHeight: '80vh'
+    minHeight: '80vh',
+    width: '100%'
   },
   title: {
     fontSize: '3rem',
