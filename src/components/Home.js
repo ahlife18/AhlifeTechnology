@@ -16,7 +16,7 @@ function Home() {
           AHLIFE TECHNOLOGY is a Nigerian product engineering company.<br />
           We build custom software that makes businesses faster, more profitable, and easier to run.
         </p>
-        <a href="/contact" style={styles.cta}>Start Your Project →</a>
+        <a href="/start-project" style={styles.cta}>Start Your Project →</a>
       </motion.div>
 
       <motion.div 
