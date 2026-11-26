@@ -11,8 +11,8 @@ function Services() {
   ];
 
   return (
-    <div className="services-container" style={styles.container}>
-      <motion.div 
+    <div className="services-container page-cards" style={styles.container}>
+      <motion.div className="page-intro"
         initial={{ opacity: 0, y: 40 }} 
         animate={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.8 }}
@@ -21,13 +21,15 @@ function Services() {
         <p style={styles.subtitle}>From idea to scale. Everything you need to build, launch, and grow.</p>
       </motion.div>
 
-      <div style={styles.grid}>
+      <div className="service-grid" style={styles.grid}>
         {services.map((s, i) => (
           <motion.div 
             key={i} 
             initial={{ opacity: 0, y: 20 }} 
             whileInView={{ opacity: 1, y: 0 }} 
-            transition={{ delay: i * 0.1 }}
+            transition={{ delay: i * 0.08, duration: 0.45 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -5 }}
             style={styles.card}
           >
             <div style={styles.icon}>{s.icon}</div>

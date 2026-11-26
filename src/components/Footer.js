@@ -1,20 +1,21 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 function Footer() {
   return (
-    <footer style={styles.footer}>
-      <div style={styles.container}>
-        <div style={styles.brandSection}>
-          <h3 style={styles.brandName}>AHLIFE TECHNOLOGY</h3>
+    <motion.footer className="site-footer" style={styles.footer} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.15 }}>
+      <div className="footer-content" style={styles.container}>
+        <motion.div style={styles.brandSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <h3 style={styles.brandName}>AHlife Technologies LTD</h3>
           <p style={styles.brandDesc}>Building software that grows with you.</p>
-        </div>
-        <div style={styles.linkSection}>
+        </motion.div>
+        <motion.div className="footer-links" style={styles.linkSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <Link to="/" style={styles.link}>Home</Link>
           <Link to="/about" style={styles.link}>About</Link>
           <Link to="/services" style={styles.link}>Services</Link>
           <Link to="/case-studies" style={styles.link}>Case Studies</Link>
-        </div>
-        <div style={styles.contactSection}>
+        </motion.div>
+        <motion.div className="footer-contact" style={styles.contactSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           {/* ✅ BULLETPROOF ALIGNMENT - NO FLEXBOX NEEDED */}
           <div style={styles.contactRow}>
             <span style={styles.iconLeft}>📧</span>
@@ -28,12 +29,12 @@ function Footer() {
             <span style={styles.iconLeft}>📍</span>
             <span style={styles.textRight}>Ibadan, Nigeria</span>
           </div>
-        </div>
+        </motion.div>
       </div>
       <div style={styles.copyright}>
-        © 2026 Ahlife Technology. All Rights Reserved.
+        © 2026 AHlife Technologies LTD. All Rights Reserved.
       </div>
-    </footer>
+    </motion.footer>
   );
 }
 

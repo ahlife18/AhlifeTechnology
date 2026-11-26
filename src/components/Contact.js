@@ -1,21 +1,22 @@
+import { motion } from 'framer-motion';
 
 function Contact() {
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Let's Build Something Great</h1>
-      <div style={styles.card}>
-        <p style={styles.desc}>
+    <motion.div className="contact-page" style={styles.container} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+      <motion.h1 style={styles.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>Let's Build Something Great</motion.h1>
+      <motion.div className="contact-card" style={styles.card} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} whileHover={{ y: -4 }}>
+        <p className="contact-description" style={styles.desc}>
           Ready to turn your idea into a working product?<br/>
           We are one call or email away.
         </p>
-        <div style={styles.info}>
+        <div className="contact-info" style={styles.info}>
           <p><strong>📧 Email:</strong> hello@ahlifetech.com</p>
           <p><strong>📍 Location:</strong> Ibadan, Nigeria</p>
           <p><strong>☎️ Phone:</strong> +234(081)08491093</p>
         </div>
-        <a href="mailto:hello@ahlifetech.com" style={styles.cta}>Send a Message →</a>
-      </div>
-    </div>
+        <a href="mailto:hello@ahlifetech.com" style={styles.cta}>Send us a Message →</a>
+      </motion.div>
+    </motion.div>
   );
 }
 

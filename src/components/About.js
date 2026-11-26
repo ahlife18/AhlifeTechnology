@@ -2,75 +2,83 @@ import { motion } from 'framer-motion';
 
 function About() {
   const values = [
-    "Craft: I ship code and designs I am proud of. No shortcuts.",
-    "Ownership: Your business problem becomes my problem.",
-    "Speed + Quality: I move fast without breaking things.",
+    "Craft: we ship code and designs we are proud of. No shortcuts.",
+    "Ownership: Your business problem becomes our problem and we solve it.",
+    "Speed + Quality: we move fast without breaking things, we are reliable.",
     "Radical Transparency: Weekly demos, clear pricing, no surprises.",
     "Impact First: If it doesn't move a business metric, I don't build it."
   ];
 
   return (
-    <div style={styles.container}>
-      <motion.div 
+    <div className="about-page" style={styles.container}>
+      <motion.div className="page-intro"
         initial={{ opacity: 0, y: 40 }} 
         animate={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.8 }}
       >
-        <h1 style={styles.title}>About AHLIFE TECHNOLOGY</h1>
+        <h1 style={styles.title}>About AHlife Technologies LTD</h1>
         <p style={styles.subtitle}>Building Software That Grows With You.</p>
       </motion.div>
 
-      <motion.div 
+      <motion.div className="about-card"
         initial={{ opacity: 0, y: 20 }} 
         whileInView={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.6 }}
+        viewport={{ once: true, amount: 0.2 }}
+        whileHover={{ y: -3 }}
         style={styles.card}
       >
-        <h2 style={styles.sectionTitle}>My Story</h2>
+        <h2 style={styles.sectionTitle}>Our Story</h2>
         <p style={styles.text}>
-          I started AHLIFE TECHNOLOGY because I saw a gap: African businesses need software that 
+          AHlife Technologies LTD was started because we saw a gap: African businesses need software that 
           actually works for them, not just "off-the-shelf" tools that don't understand their realities. 
-          I am a full-stack developer with 6+ years of experience building custom platforms for clients 
+          As a full-stack developer with 6+ years of experience building custom platforms for clients 
           across Nigeria and beyond. From school management systems to banking prototypes to 
-          e-commerce platforms, I have built real, live, working software.
+          e-commerce platforms, we have built real, live, working software.
         </p>
       </motion.div>
 
-      <motion.div 
+      <motion.div className="about-card"
         initial={{ opacity: 0, y: 20 }} 
         whileInView={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.6, delay: 0.1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        whileHover={{ y: -3 }}
         style={styles.card}
       >
-        <h2 style={styles.sectionTitle}>My Mission</h2>
+        <h2 style={styles.sectionTitle}>Our Mission</h2>
         <p style={styles.text}>
-          At Ahlife Technology, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
+          At AHlife Technologies LTD, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
 
           We exist to bridge the gap between raw ideas and operational excellence. We don't just build websites or mobile apps; we build digital infrastructure that transforms how businesses think, operate, and grow. From a single corner shop in Ibadan to a logistics fleet in Lagos, our goal is to provide software that not only solves today's problems but anticipates tomorrow's opportunities. We are committed to delivering technology that is fast, secure, and deeply aligned with the unique cultural and operational realities of the African market.
         </p>
       </motion.div>
 
-      <motion.div 
+      <motion.div className="about-card"
         initial={{ opacity: 0, y: 20 }} 
         whileInView={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.6, delay: 0.2 }}
+        viewport={{ once: true, amount: 0.2 }}
+        whileHover={{ y: -3 }}
         style={styles.card}
       >
-        <h2 style={styles.sectionTitle}>My Vision</h2>
+        <h2 style={styles.sectionTitle}>Our Vision</h2>
         <p style={styles.text}>
           To be the most trusted product engineering partner in Africa by 2030. We envision a future where African businesses no longer depend on foreign software that fails to understand local nuances. Instead, we see a thriving ecosystem of homegrown tech companies built on software engineered right here on the continent.
 
-          We see a future where a founder in Abuja can launch a SaaS product that serves users in London, Nairobi, and New York without leaving their desk. We see a generation of entrepreneurs who view technology as their greatest competitive advantage, not as a cost center. We see a continent where innovation is not imported but exported. By 2030, Ahlife Technology will not just be a company; we will be a movement that has sparked a new era of digital entrepreneurship across Africa and beyond.
+          We see a future where a founder in Abuja can launch a SaaS product that serves users in London, Nairobi, and New York without leaving their desk. We see a generation of entrepreneurs who view technology as their greatest competitive advantage, not as a cost center. We see a continent where innovation is not imported but exported. By 2030, AHlife Technologies LTD will not just be a company; we will be a movement that has sparked a new era of digital entrepreneurship across Africa and beyond.
         </p>
       </motion.div>
 
-      <motion.div 
+      <motion.div className="about-card"
         initial={{ opacity: 0, y: 20 }} 
         whileInView={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.6, delay: 0.3 }}
+        viewport={{ once: true, amount: 0.2 }}
+        whileHover={{ y: -3 }}
         style={styles.card}
       >
-        <h2 style={styles.sectionTitle}>My Core Values</h2>
+        <h2 style={styles.sectionTitle}>Our Core Values</h2>
         <ul style={styles.list}>
           {values.map((val, i) => (
             <li key={i} style={styles.listItem}>{val}</li>

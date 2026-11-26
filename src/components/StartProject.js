@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { motion } from 'framer-motion';
 
 function StartProject() {
   const [formData, setFormData] = useState({
@@ -51,9 +52,9 @@ function StartProject() {
 
       const emailMessage = `
         <div style="font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px;">
-          <div style="background: #0A1E3F; color: white; padding: 15px; border-radius: 5px;">
+          <div style="background: #071426; color: white; padding: 15px; border-radius: 5px;">
             <h2 style="margin: 0;">📩 New Project Inquiry</h2>
-            <p style="margin: 5px 0 0;">From Ahlife Technology Website</p>
+            <p style="margin: 5px 0 0;">From AHlife Technologies LTD Website</p>
           </div>
           
           <div style="background: white; padding: 20px; margin-top: 15px; border-radius: 5px;">
@@ -106,25 +107,29 @@ function StartProject() {
   ];
 
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Start Your Project</h1>
-      <p style={styles.subtitle}>Tell us about your vision. We'll handle the rest.</p>
+    <motion.div className="start-project-page" style={styles.container} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
+      <motion.div className="page-intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+        <h1 style={styles.title}>Start Your Project</h1>
+        <p style={styles.subtitle}>Tell us about your vision. We'll handle the rest.</p>
+      </motion.div>
 
       {success ? (
-        <div style={styles.successCard}>
+        <motion.div className="project-success" style={styles.successCard} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
           <div style={styles.successIcon}>✅</div>
           <h2>Thank You!</h2>
           <p>Your project inquiry has been received. Our team will reach out within 24 hours.</p>
           <a href="/" style={styles.homeBtn}>Back to Home</a>
-        </div>
+        </motion.div>
       ) : (
-        <form onSubmit={handleSubmit} style={styles.form}>
+        <motion.form className="project-form" onSubmit={handleSubmit} style={styles.form} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
           {/* STEP 1: SELECT SERVICE TYPE */}
           <div style={styles.formSection}>
             <h3 style={styles.sectionTitle}>1. What type of project do you need?</h3>
-            <div style={styles.serviceGrid}>
+            <div className="serviceGrid" style={styles.serviceGrid}>
               {serviceOptions.map((service) => (
-                <div
+                <motion.button
+                  type="button"
+                  className="service-option"
                   key={service.value}
                   onClick={() => setFormData({ ...formData, serviceType: service.value })}
                   style={{
@@ -132,11 +137,14 @@ function StartProject() {
                     borderColor: formData.serviceType === service.value ? '#00A8B5' : '#e2e8f0',
                     backgroundColor: formData.serviceType === service.value ? '#f0fafb' : 'white'
                   }}
+                  aria-pressed={formData.serviceType === service.value}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   <div style={styles.serviceIcon}>{service.icon}</div>
                   <div style={styles.serviceLabel}>{service.label}</div>
                   <div style={styles.serviceDesc}>{service.desc}</div>
-                </div>
+                </motion.button>
               ))}
             </div>
           </div>
@@ -193,7 +201,7 @@ function StartProject() {
           {/* STEP 5: CONTACT INFO */}
           <div style={styles.formSection}>
             <h3 style={styles.sectionTitle}>5. How can we reach you?</h3>
-            <div style={styles.contactOptions}>
+            <div className="contactOptions" style={styles.contactOptions}>
               {['WhatsApp', 'Email', 'Phone Call'].map((method) => (
                 <label key={method} style={styles.radioLabel}>
                   <input
@@ -224,9 +232,9 @@ function StartProject() {
           <button type="submit" disabled={loading} style={loading ? { ...styles.submitBtn, opacity: 0.7 } : styles.submitBtn}>
             {loading ? 'Submitting...' : 'Submit Project Inquiry 🚀'}
           </button>
-        </form>
+        </motion.form>
       )}
-    </div>
+    </motion.div>
   );
 }
 

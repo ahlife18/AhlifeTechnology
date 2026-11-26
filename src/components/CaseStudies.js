@@ -21,7 +21,7 @@ function CaseStudies() {
       result: 'Demonstrated as proof-of-concept for investors.'
     },
     { 
-      title: 'Ahlife Technology Website', 
+      title: 'AHlife Technologies LTD Website', 
       icon: '🏢',
       desc: 'My company website with professional design, mobile responsiveness, and a lead capture form. Built with React and Framer Motion.',
       result: 'Live & fully functional.'
@@ -29,16 +29,20 @@ function CaseStudies() {
   ];
 
   return (
-    <div className="case-studies-container" style={styles.container}>
-      <h1 style={styles.title}>Real Projects, Real Results</h1>
-      <p style={styles.subtitle}>Every project I build is live, tested, and delivering real value.</p>
-      <div style={styles.grid}>
+    <div className="case-studies-container page-cards" style={styles.container}>
+      <motion.div className="page-intro" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <h1 style={styles.title}>Real Projects, Real Results</h1>
+        <p style={styles.subtitle}>Every project we build is live, tested, and delivering real value.</p>
+      </motion.div>
+      <div className="case-grid" style={styles.grid}>
         {cases.map((c, i) => (
           <motion.div 
             key={i} 
             initial={{ opacity: 0, y: 20 }} 
             whileInView={{ opacity: 1, y: 0 }} 
-            transition={{ delay: i * 0.1 }}
+            transition={{ delay: i * 0.08, duration: 0.45 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -5 }}
             style={styles.card}
           >
             <div style={styles.icon}>{c.icon}</div>

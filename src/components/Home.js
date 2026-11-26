@@ -1,88 +1,93 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+
+const reveal = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } }
+};
 
 function Home() {
-  return (
-    <div style={styles.container}>
-      <motion.div 
-        initial={{ opacity: 0, y: 40 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.8 }}
-        style={styles.hero}
-      >
-        <h1 style={styles.title}>
-          Building Software That <span style={{ color: '#00A8B5' }}>Grows With You</span>
-        </h1>
-        <p style={styles.subtitle}>
-          AHLIFE TECHNOLOGY is a Nigerian product engineering company.<br />
-          We build custom software that makes businesses faster, more profitable, and easier to run.
-        </p>
-        <a href="/start-project" style={styles.cta}>Start Your Project →</a>
-      </motion.div>
+  const capabilities = [
+    ['01', 'Product engineering', 'Web applications and SaaS platforms engineered around your users and operations.'],
+    ['02', 'Digital experiences', 'Fast, distinctive websites that establish trust and convert the right customers.'],
+    ['03', 'Systems & integrations', 'APIs, cloud systems and integrations that keep your business connected and secure.']
+  ];
 
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }} 
-        whileInView={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.8 }}
-        style={styles.stats}
-      >
-        {/* ✅ HONEST STATS - MATCHING YOUR REAL PORTFOLIO */}
-        <div style={styles.statItem}><h3>4+</h3><p>Projects Delivered</p></div>
-        <div style={styles.statItem}><h3>6+</h3><p>Years Experience</p></div>
-        <div style={styles.statItem}><h3>100%</h3><p>On-Time Delivery</p></div>
-      </motion.div>
-    </div>
+  return (
+    <main>
+      <section className="hero-section">
+        <div className="hero-grid container">
+          <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <span className="eyebrow">Product engineering partner</span>
+            <h1>Digital products built for <em>real growth.</em></h1>
+            <p className="hero-copy">
+              AHlife Technologies LTD designs and engineers secure, scalable software for ambitious businesses across Africa and beyond.
+            </p>
+            <div className="hero-actions">
+              <Link className="btn btn-primary" to="/start-project">Start a project <span aria-hidden="true">→</span></Link>
+              <Link className="btn btn-secondary" to="/case-studies">Explore our work</Link>
+            </div>
+          </motion.div>
+
+          <motion.div className="hero-visual" initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12 }}>
+            <div className="visual-orbit orbit-one" />
+            <div className="visual-orbit orbit-two" />
+            <div className="product-window">
+              <div className="window-bar"><span /><span /><span /></div>
+              <div className="window-body">
+                <div className="window-sidebar"><i /><i /><i /><i /></div>
+                <div className="window-content">
+                  <div className="metric-row">
+                    <div><small>Growth</small><strong>+38%</strong></div>
+                    <div><small>Users</small><strong>12.4k</strong></div>
+                  </div>
+                  <div className="chart-bars">
+                    {[42, 58, 48, 76, 64, 88, 96].map((height, index) => (
+                      <motion.span key={index} initial={{ height: 0 }} animate={{ height: `${height}%` }} transition={{ duration: 0.5, delay: 0.45 + index * 0.08 }} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="proof-bar">
+        <motion.div className="container proof-grid" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={{ show: { transition: { staggerChildren: 0.08 } } }}>
+          {[
+            ['4+', 'Products delivered'],
+            ['6+', 'Years of experience'],
+            ['100%', 'Client focus'],
+            ['24/7', 'Product thinking']
+          ].map(([value, label]) => (
+            <motion.div key={label} variants={reveal}><strong>{value}</strong><span>{label}</span></motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      <section className="capabilities container">
+        <motion.div className="section-heading" initial="hidden" whileInView="show" viewport={{ once: true }} variants={reveal}>
+          <div><span className="eyebrow">What we do</span><h2>From idea to dependable product.</h2></div>
+          <Link to="/services">View all services →</Link>
+        </motion.div>
+        <motion.div className="capability-grid" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} variants={{ show: { transition: { staggerChildren: 0.13 } } }}>
+          {capabilities.map(([number, title, copy]) => (
+            <motion.article key={number} variants={reveal} whileHover={{ y: -4 }}>
+              <span>{number}</span><h3>{title}</h3><p>{copy}</p>
+            </motion.article>
+          ))}
+        </motion.div>
+      </section>
+
+      <motion.section className="home-cta" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: 0.5 }}>
+        <div className="container home-cta-inner">
+          <div><span className="eyebrow">Have a project in mind?</span><h2>Let’s turn it into something that works.</h2></div>
+          <Link className="btn btn-primary" to="/start-project">Talk to our team →</Link>
+        </div>
+      </motion.section>
+    </main>
   );
 }
-
-const styles = {
-  container: {
-    minHeight: '80vh',
-    background: '#F7F8FA',
-    fontFamily: 'Inter, sans-serif',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center'
-  },
-  hero: {
-    textAlign: 'center',
-    padding: '6rem 2rem',
-    maxWidth: '800px'
-  },
-  title: {
-    fontSize: '3.5rem',
-    fontWeight: '800',
-    color: '#0A1E3F',
-    marginBottom: '1.5rem',
-    lineHeight: '1.2'
-  },
-  subtitle: {
-    fontSize: '1.3rem',
-    color: '#4A5568',
-    marginBottom: '2.5rem',
-    lineHeight: '1.7'
-  },
-  cta: {
-    display: 'inline-block',
-    padding: '1rem 2.5rem',
-    background: '#00A8B5',
-    color: '#fff',
-    textDecoration: 'none',
-    borderRadius: '50px',
-    fontWeight: '600',
-    fontSize: '1.1rem',
-    transition: 'transform 0.2s'
-  },
-  stats: {
-    display: 'flex',
-    gap: '4rem',
-    padding: '3rem 2rem',
-    borderTop: '1px solid #E2E8F0',
-    width: '100%',
-    justifyContent: 'center'
-  },
-  statItem: {
-    textAlign: 'center'
-  }
-};
 
 export default Home;
