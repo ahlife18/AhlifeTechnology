@@ -23,8 +23,8 @@ function Navbar() {
   return (
     <motion.nav className="site-nav" style={styles.nav} initial={{ y: -18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.35 }}>
       <Link to="/" style={styles.logoLink}>
-        <img src="/ahlife-logo.jpeg" alt="AHlife Technologies LTD" style={styles.logoImage} />
-        <span style={styles.logoText}>AHlife <b>Technologies LTD</b></span>
+        <img src="/ahlife-logo.jpeg" alt="AHLIFE TECHNOLOGIES LTD" style={styles.logoImage} />
+        <span style={styles.logoText}>AHLIFE <b>TECHNOLOGIES LTD</b></span>
       </Link>
       <motion.button
         className="nav-toggle"
