@@ -6,7 +6,7 @@ function Footer() {
     <motion.footer className="site-footer" style={styles.footer} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.15 }}>
       <div className="footer-content" style={styles.container}>
         <motion.div style={styles.brandSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h3 style={styles.brandName}>AHlife Technologies LTD</h3>
+          <h3 style={styles.brandName}>AHLIFE TECHNOLOGIES LTD</h3>
           <p style={styles.brandDesc}>Building software that grows with you.</p>
         </motion.div>
         <motion.div className="footer-links" style={styles.linkSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -32,7 +32,7 @@ function Footer() {
         </motion.div>
       </div>
       <div style={styles.copyright}>
-        © 2026 AHlife Technologies LTD. All Rights Reserved.
+        © 2026 AHLIFE TECHNOLOGIES LTD. All Rights Reserved.
       </div>
     </motion.footer>
   );

@@ -21,7 +21,7 @@ function Home() {
             <span className="eyebrow">Product engineering partner</span>
             <h1>Digital products built for <em>real growth.</em></h1>
             <p className="hero-copy">
-              AHlife Technologies LTD designs and engineers secure, scalable software for ambitious businesses across Africa and beyond.
+              AHLIFE TECHNOLOGIES LTD designs and engineers secure, scalable software for ambitious businesses across Africa and beyond.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" to="/start-project">Start a project <span aria-hidden="true">→</span></Link>
