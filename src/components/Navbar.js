@@ -53,7 +53,7 @@ function Navbar() {
 
       const startedAt = performance.now();
       try {
-        const response = await fetch(`/ahlife-logo.jpeg?connection-check=${Date.now()}`, {
+        const response = await fetch(`/ahlife-logo.png?connection-check=${Date.now()}`, {
           cache: 'no-store',
           signal: controller.signal
         });
@@ -180,7 +180,7 @@ function Navbar() {
       </div>
       <motion.nav className="site-nav" style={styles.nav} initial={{ y: -18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.35 }}>
         <Link to="/" style={styles.logoLink}>
-          <img src="/ahlife-logo.jpeg" alt="AHLIFE TECHNOLOGIES LTD" style={styles.logoImage} />
+          <img src="/ahlife-logo.png" alt="AHLIFE TECHNOLOGIES LTD" style={styles.logoImage} />
           <span style={styles.logoText}>AHLIFE <b>TECHNOLOGIES LTD</b></span>
         </Link>
         <motion.button
