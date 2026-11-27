@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  WHATSAPP_URL
+} from '../constants/contactDetails';
 
 function StartProject() {
   const [formData, setFormData] = useState({
@@ -14,6 +19,7 @@ function StartProject() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -24,6 +30,7 @@ function StartProject() {
     e.preventDefault();
     setLoading(true);
     setError('');
+    setDeliveryFailed(false);
 
     // Validate required fields
     if (!formData.serviceType) {
@@ -33,6 +40,11 @@ function StartProject() {
     }
     if (!formData.projectDescription) {
       setError('Please describe your project.');
+      setLoading(false);
+      return;
+    }
+    if (!formData.contactMethod) {
+      setError('Please select how we can reach you.');
       setLoading(false);
       return;
     }
@@ -83,7 +95,7 @@ function StartProject() {
       `;
 
       await emailjs.send(serviceID, templateID, {
-        to_email: 'kolawoleemmanuel@gmail.com', // Your email
+        to_email: CONTACT_EMAIL,
         subject: `New Project Inquiry: ${formData.serviceType}`,
         message_html: emailMessage
       }, publicKey);
@@ -91,11 +103,25 @@ function StartProject() {
       setSuccess(true);
     } catch (error) {
       console.error('Email sending failed:', error);
-      setError('Something went wrong. Please try again later or contact us directly.');
+      setError('We could not submit your inquiry automatically. It has not been sent yet.');
+      setDeliveryFailed(true);
     } finally {
       setLoading(false);
     }
   };
+
+  const inquiryMessage = [
+    'New Project Inquiry - AHLife Technologies',
+    `Service: ${formData.serviceType}`,
+    `Project name: ${formData.projectName || 'Not provided'}`,
+    `Description: ${formData.projectDescription}`,
+    `Timeline: ${formData.timeline || 'Not provided'}`,
+    `Preferred contact: ${formData.contactMethod || 'Not selected'}`,
+    `Contact information: ${formData.contactInfo}`
+  ].join('\n');
+  const emailSubject = `New Project Inquiry: ${formData.serviceType}`;
+  const whatsappInquiryUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(inquiryMessage)}`;
+  const emailInquiryUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(inquiryMessage)}`;
 
   const serviceOptions = [
     { value: 'Web Application', icon: '💻', label: 'Web Application', desc: 'SaaS, Dashboards, Portals, Internal Tools' },
@@ -227,7 +253,25 @@ function StartProject() {
             />
           </div>
 
-          {error && <p style={styles.error}>{error}</p>}
+          {error && <p role="alert" style={styles.error}>{error}</p>}
+          {deliveryFailed && (
+            <div style={styles.fallback}>
+              <p style={styles.fallbackDescription}>
+                You can still send these details directly. WhatsApp and email will open with your inquiry ready; press Send in that app to deliver it.
+              </p>
+              <div style={styles.fallbackActions}>
+                <a href={whatsappInquiryUrl} target="_blank" rel="noopener noreferrer" style={{ ...styles.fallbackLink, ...styles.whatsappLink }}>
+                  Send by WhatsApp
+                </a>
+                <a href={emailInquiryUrl} style={styles.fallbackLink}>
+                  Send by email
+                </a>
+                <a href={`tel:${CONTACT_PHONE}`} style={{ ...styles.fallbackLink, ...styles.callLink }}>
+                  Call us
+                </a>
+              </div>
+            </div>
+          )}
 
           <button type="submit" disabled={loading} style={loading ? { ...styles.submitBtn, opacity: 0.7 } : styles.submitBtn}>
             {loading ? 'Submitting...' : 'Submit Project Inquiry 🚀'}
@@ -348,6 +392,38 @@ const styles = {
     color: '#e53e3e',
     marginBottom: '1rem',
     fontWeight: '600'
+  },
+  fallback: {
+    marginBottom: '1.5rem',
+    padding: '1rem',
+    borderRadius: '8px',
+    background: '#fff8e6',
+    border: '1px solid #f3d48b'
+  },
+  fallbackDescription: {
+    margin: '0 0 1rem',
+    color: '#4A5568',
+    lineHeight: 1.5
+  },
+  fallbackActions: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '0.75rem'
+  },
+  fallbackLink: {
+    display: 'inline-block',
+    padding: '0.7rem 1rem',
+    borderRadius: '8px',
+    background: '#00A8B5',
+    color: '#fff',
+    textDecoration: 'none',
+    fontWeight: '600'
+  },
+  whatsappLink: {
+    background: '#128C7E'
+  },
+  callLink: {
+    background: '#0A1E3F'
   },
   submitBtn: {
     width: '100%',
