@@ -1,4 +1,10 @@
 import { motion } from 'framer-motion';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
+  WHATSAPP_URL
+} from '../constants/contactDetails';
 
 function Contact() {
   return (
@@ -10,11 +16,21 @@ function Contact() {
           We are one call or email away.
         </p>
         <div className="contact-info" style={styles.info}>
-          <p><strong>📧 Email:</strong> hello@ahlifetech.com</p>
+          <p><strong>📧 Email:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           <p><strong>📍 Location:</strong> Ibadan, Nigeria</p>
-          <p><strong>☎️ Phone:</strong> +234(081)08491093</p>
+          <p><strong>☎️ Phone:</strong> <a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE_DISPLAY}</a></p>
         </div>
-        <a href="mailto:hello@ahlifetech.com" style={styles.cta}>Send us a Message →</a>
+        <div style={styles.actions}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ ...styles.cta, ...styles.whatsapp }}>
+            WhatsApp us
+          </a>
+          <a href={`tel:${CONTACT_PHONE}`} style={{ ...styles.cta, ...styles.call }}>
+            Call us
+          </a>
+          <a href={`mailto:${CONTACT_EMAIL}`} style={styles.cta}>
+            Email us
+          </a>
+        </div>
       </motion.div>
     </motion.div>
   );
@@ -52,14 +68,26 @@ const styles = {
     lineHeight: '1.8',
     fontSize: '1.05rem'
   },
+  actions: {
+    display: 'flex',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    gap: '0.75rem'
+  },
   cta: {
     display: 'inline-block',
-    padding: '1rem 2.5rem',
+    padding: '0.9rem 1.5rem',
     background: '#00A8B5',
     color: '#fff',
     textDecoration: 'none',
-    borderRadius: '50px',
+    borderRadius: '8px',
     fontWeight: '600'
+  },
+  whatsapp: {
+    background: '#128C7E'
+  },
+  call: {
+    background: '#0A1E3F'
   }
 };
 

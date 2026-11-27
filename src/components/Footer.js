@@ -1,5 +1,11 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
+  WHATSAPP_URL
+} from '../constants/contactDetails';
 
 function Footer() {
   return (
@@ -19,11 +25,15 @@ function Footer() {
           {/* ✅ BULLETPROOF ALIGNMENT - NO FLEXBOX NEEDED */}
           <div style={styles.contactRow}>
             <span style={styles.iconLeft}>📧</span>
-            <span style={styles.textRight}>hello@ahlifetech.com</span>
+            <a href={`mailto:${CONTACT_EMAIL}`} style={styles.textRight}>{CONTACT_EMAIL}</a>
           </div>
           <div style={styles.contactRow}>
             <span style={styles.iconLeft}>📞</span>
-            <span style={styles.textRight}>+234 810 491 093</span>
+            <a href={`tel:${CONTACT_PHONE}`} style={styles.textRight}>{CONTACT_PHONE_DISPLAY}</a>
+          </div>
+          <div style={styles.contactRow}>
+            <span style={styles.iconLeft}>💬</span>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={styles.textRight}>WhatsApp us</a>
           </div>
           <div style={styles.contactRow}>
             <span style={styles.iconLeft}>📍</span>
@@ -44,6 +54,7 @@ const styles = {
     background: '#0A1E3F',
     color: '#fff',
     fontFamily: 'Inter, sans-serif',
+    fontWeight: '700',
     padding: '2rem 0 0 0',
     marginTop: 'auto'
   },
@@ -97,7 +108,9 @@ const styles = {
     textAlign: 'center'
   },
   textRight: {
-    display: 'inline-block'  // ✅ Inline-block keeps things on one line
+    display: 'inline-block',
+    color: 'inherit',
+    textDecoration: 'none'
   },
   copyright: {
     textAlign: 'center',
