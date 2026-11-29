@@ -2,6 +2,11 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import {
+  EMAILJS_PUBLIC_KEY,
+  EMAILJS_SERVICE_ID,
+  EMAILJS_TEMPLATE_ID
+} from '../constants/emailjsConfig';
+import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   WHATSAPP_URL
@@ -58,10 +63,6 @@ function StartProject() {
     // 📧 EMAIL THE LEAD TO YOUR INBOX
     // ============================================
     try {
-      const serviceID = 'service_bksgbfs'; // Replace with your EmailJS Service ID
-      const templateID = 'template_1hygtd2'; // Replace with your EmailJS Template ID
-      const publicKey = '868cFAcGA6sQXfBjN'; // Replace with your EmailJS Public Key
-
       const emailMessage = `
         <div style="font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px;">
           <div style="background: #071426; color: white; padding: 15px; border-radius: 5px;">
@@ -94,11 +95,11 @@ function StartProject() {
         </div>
       `;
 
-      await emailjs.send(serviceID, templateID, {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
         to_email: CONTACT_EMAIL,
         subject: `New Project Inquiry: ${formData.serviceType}`,
         message_html: emailMessage
-      }, publicKey);
+      }, EMAILJS_PUBLIC_KEY);
 
       setSuccess(true);
     } catch (error) {

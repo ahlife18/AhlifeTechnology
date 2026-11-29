@@ -1,5 +1,12 @@
+import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import {
+  EMAILJS_PUBLIC_KEY,
+  EMAILJS_SERVICE_ID,
+  EMAILJS_TEMPLATE_ID
+} from '../constants/emailjsConfig';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -8,11 +15,60 @@ import {
 } from '../constants/contactDetails';
 
 function Footer() {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({ type: '', message: '' });
+
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((currentData) => ({ ...currentData, [name]: value }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setLoading(true);
+    setStatus({ type: '', message: '' });
+
+    const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[character]));
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email: CONTACT_EMAIL,
+        subject: `Website message from ${formData.name}`,
+        message_html: `
+          <div style="font-family: Arial, sans-serif;">
+            <h2>New Website Message</h2>
+            <p><strong>Name:</strong> ${escapeHtml(formData.name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(formData.email)}</p>
+            <p><strong>Message:</strong></p>
+            <p style="white-space: pre-wrap;">${escapeHtml(formData.message)}</p>
+          </div>
+        `
+      }, EMAILJS_PUBLIC_KEY);
+      setStatus({ type: 'success', message: 'Thanks! Your message has been sent.' });
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      console.error('Footer contact message failed to send:', error);
+      setStatus({ type: 'error', message: 'Your message could not be sent. Please email us directly.' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <motion.footer className="site-footer" style={styles.footer} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.15 }}>
       <div className="footer-content" style={styles.container}>
         <motion.div style={styles.brandSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h3 style={styles.brandName}>AHLIFE TECHNOLOGIES LTD</h3>
+          <div style={styles.brandHeader}>
+            <img src="/ahlife-logo.png" alt="AHlife Technologies logo" style={styles.brandLogo} />
+            <h3 style={styles.brandName}>AHLIFE TECHNOLOGIES LTD</h3>
+          </div>
           <p style={styles.brandDesc}>Building software that grows with you.</p>
         </motion.div>
         <motion.div className="footer-links" style={styles.linkSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -39,6 +95,52 @@ function Footer() {
             <span style={styles.iconLeft}>📍</span>
             <span style={styles.textRight}>Ibadan, Nigeria</span>
           </div>
+          <form onSubmit={handleSubmit} style={styles.form}>
+            <h3 style={styles.formTitle}>Send us a message</h3>
+            <label style={styles.formLabel}>
+              Name
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
+                autoComplete="name"
+                required
+                style={styles.input}
+              />
+            </label>
+            <label style={styles.formLabel}>
+              Email
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                autoComplete="email"
+                required
+                style={styles.input}
+              />
+            </label>
+            <label style={styles.formLabel}>
+              Message
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleInputChange}
+                rows="3"
+                required
+                style={styles.textarea}
+              />
+            </label>
+            {status.message && (
+              <p role={status.type === 'error' ? 'alert' : 'status'} style={status.type === 'error' ? styles.error : styles.success}>
+                {status.message}
+              </p>
+            )}
+            <button type="submit" disabled={loading} style={styles.submitButton}>
+              {loading ? 'Sending...' : 'Send message'}
+            </button>
+          </form>
         </motion.div>
       </div>
       <div style={styles.copyright}>
@@ -70,9 +172,22 @@ const styles = {
     flex: 1,
     minWidth: '200px'
   },
+  brandHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '0.75rem'
+  },
+  brandLogo: {
+    display: 'block',
+    width: '130px',
+    maxWidth: '40%',
+    height: 'auto',
+    borderRadius: '4px'
+  },
   brandName: {
     fontSize: '1.2rem',
-    marginBottom: '0.5rem'
+    margin: 0
   },
   brandDesc: {
     fontSize: '0.9rem',
@@ -93,6 +208,58 @@ const styles = {
   contactSection: {
     textAlign: 'right',
     minWidth: '200px'
+  },
+  form: {
+    display: 'grid',
+    gap: '0.65rem',
+    maxWidth: '320px',
+    marginTop: '1.25rem',
+    textAlign: 'left'
+  },
+  formTitle: {
+    margin: '0 0 0.25rem',
+    fontSize: '1rem'
+  },
+  formLabel: {
+    display: 'grid',
+    gap: '0.3rem',
+    fontSize: '0.85rem'
+  },
+  input: {
+    width: '100%',
+    padding: '0.6rem',
+    border: '1px solid rgba(255,255,255,0.35)',
+    borderRadius: '5px',
+    background: 'rgba(255,255,255,0.08)',
+    color: '#fff'
+  },
+  textarea: {
+    width: '100%',
+    padding: '0.6rem',
+    border: '1px solid rgba(255,255,255,0.35)',
+    borderRadius: '5px',
+    background: 'rgba(255,255,255,0.08)',
+    color: '#fff',
+    resize: 'vertical'
+  },
+  submitButton: {
+    padding: '0.7rem 1rem',
+    border: 0,
+    borderRadius: '5px',
+    background: '#00A8B5',
+    color: '#fff',
+    fontWeight: '700',
+    cursor: 'pointer'
+  },
+  error: {
+    margin: 0,
+    color: '#ffc3b5',
+    fontSize: '0.85rem'
+  },
+  success: {
+    margin: 0,
+    color: '#b8f5d0',
+    fontSize: '0.85rem'
   },
   contactRow: {
     position: 'relative', // ✅ This is key
