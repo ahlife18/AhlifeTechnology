@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import {
   EMAILJS_PUBLIC_KEY,
+  EMAILJS_RECIPIENT_EMAIL,
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID
 } from '../constants/emailjsConfig';
@@ -96,7 +97,7 @@ function StartProject() {
       `;
 
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        to_email: CONTACT_EMAIL,
+        to_email: EMAILJS_RECIPIENT_EMAIL,
         subject: `New Project Inquiry: ${formData.serviceType}`,
         message_html: emailMessage
       }, EMAILJS_PUBLIC_KEY);

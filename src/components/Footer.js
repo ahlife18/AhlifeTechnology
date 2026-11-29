@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   EMAILJS_PUBLIC_KEY,
+  EMAILJS_RECIPIENT_EMAIL,
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID
 } from '../constants/emailjsConfig';
@@ -39,7 +40,7 @@ function Footer() {
 
     try {
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        to_email: CONTACT_EMAIL,
+        to_email: EMAILJS_RECIPIENT_EMAIL,
         subject: `Website message from ${formData.name}`,
         message_html: `
           <div style="font-family: Arial, sans-serif;">

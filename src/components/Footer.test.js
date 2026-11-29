@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import emailjs from '@emailjs/browser';
 import Footer from './Footer';
-import { CONTACT_EMAIL } from '../constants/contactDetails';
 import {
   EMAILJS_PUBLIC_KEY,
+  EMAILJS_RECIPIENT_EMAIL,
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID
 } from '../constants/emailjsConfig';
@@ -50,7 +50,7 @@ test('sends the footer contact form to the business inbox', async () => {
     EMAILJS_SERVICE_ID,
     EMAILJS_TEMPLATE_ID,
     expect.objectContaining({
-      to_email: CONTACT_EMAIL,
+      to_email: EMAILJS_RECIPIENT_EMAIL,
       subject: 'Website message from Alex Customer',
       message_html: expect.stringContaining('alex@example.com')
     }),
