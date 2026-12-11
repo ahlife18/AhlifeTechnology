@@ -5,12 +5,14 @@ function CaseStudies() {
     { 
       title: 'School Management System (SaaS)', 
       icon: '🏫',
+      
       desc: 'Multi-tenant platform for schools to manage attendance, results, and parent communication. Built with React, Firebase, and Paystack integration.',
       result: 'Live & onboarding first paying school.'
     },
     { 
       title: 'Higher Spiritual Paths', 
       icon: '🕯️',
+      image: '/case-studies/higher-spiritual-paths.png',
       desc: 'Full E-commerce + Media platform with a podcast player, 78-card Tarot reader, and automated Guardian Angel email service.',
       result: 'Live at higherspiritualpaths.com, generating revenue.'
     },

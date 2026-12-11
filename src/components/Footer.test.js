@@ -40,8 +40,8 @@ test('sends the footer contact form to the business inbox', async () => {
   emailjs.send.mockResolvedValue({ status: 200, text: 'OK' });
   render(<Footer />);
 
-  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Alex Customer' } });
-  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'alex@example.com' } });
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ahlife Customer' } });
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'Ahlife@example.com' } });
   fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'I would like to discuss a project.' } });
   fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
@@ -51,8 +51,8 @@ test('sends the footer contact form to the business inbox', async () => {
     EMAILJS_TEMPLATE_ID,
     expect.objectContaining({
       to_email: EMAILJS_RECIPIENT_EMAIL,
-      subject: 'Website message from Alex Customer',
-      message_html: expect.stringContaining('alex@example.com')
+      subject: 'Website message from Ahlife Customer',
+      message_html: expect.stringContaining('ahlife@example.com')
     }),
     EMAILJS_PUBLIC_KEY
   );
