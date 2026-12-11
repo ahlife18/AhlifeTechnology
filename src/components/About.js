@@ -11,6 +11,18 @@ function About() {
 
   return (
     <div className="about-page" style={styles.container}>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        style={styles.founderPhoto}
+      >
+        <img
+          src="/ceo-ahlife.jpg"
+          alt="Chief Executive Officer of AHlife Technologies LTD"
+          style={styles.founderImage}
+        />
+      </motion.div>
       <motion.div className="page-intro"
         initial={{ opacity: 0, y: 40 }} 
         animate={{ opacity: 1, y: 0 }} 
@@ -50,7 +62,7 @@ function About() {
         <p style={styles.text}>
           At AHlife Technologies LTD, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
 
-          We exist to bridge the gap between raw ideas and operational excellence. We don't just build websites or mobile apps; we build digital infrastructure that transforms how businesses think, operate, and grow. From a single corner shop in Ibadan to a logistics fleet in Lagos, our goal is to provide software that not only solves today's problems but anticipates tomorrow's opportunities. We are committed to delivering technology that is fast, secure, and deeply aligned with the unique cultural and operational realities of the African market.
+          We exist to bridge the gap between raw ideas and operational excellence. We don't just build websites or mobile apps, we build digital infrastructure that transforms how businesses think, operate, and grow. From a single corner shop in Lagos to a logistics fleet in Lagos, our goal is to provide software that not only solves today's problems but anticipates tomorrow's opportunities. We are committed to delivering technology that is fast, secure, and deeply aligned with the unique cultural and operational realities of the African market.
         </p>
       </motion.div>
 
@@ -97,6 +109,19 @@ const styles = {
     textAlign: 'center',
     minHeight: '80vh',
     width: '100%'
+  },
+  founderPhoto: {
+    margin: '0 auto 2rem'
+  },
+  founderImage: {
+    display: 'block',
+    width: '200px',
+    maxWidth: '100%',
+    height: '260px',
+    objectFit: 'cover',
+    objectPosition: 'center 25%',
+    borderRadius: '18px',
+    boxShadow: '0 12px 30px rgba(11, 23, 42, 0.16)'
   },
   title: {
     fontSize: '3rem',

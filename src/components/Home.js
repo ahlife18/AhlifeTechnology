@@ -15,6 +15,16 @@ function Home() {
 
   return (
     <main>
+      <section className="mission-banner" aria-label="Our mission">
+        <div className="mission-banner-track">
+          <p className="mission-banner-copy">
+            At AHlife Technologies LTD, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations; it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
+          </p>
+          <p className="mission-banner-copy" aria-hidden="true">
+            At AHlife Technologies LTD, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations; it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
+          </p>
+        </div>
+      </section>
       <section className="hero-section">
         <div className="hero-grid container">
           <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>

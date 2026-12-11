@@ -100,6 +100,30 @@ button, input, textarea, select { font: inherit; }
 .btn-primary:hover { background: var(--brand-dark); }
 .btn-secondary { border-color: rgba(255,255,255,0.35); color: #fff; background: rgba(255,255,255,0.06); }
 
+.mission-banner {
+  overflow: hidden;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: rgba(11, 23, 42, 0.52);
+  font-size: 0.86rem;
+}
+.mission-banner-track {
+  display: flex;
+  width: max-content;
+  animation: mission-banner-scroll 52s linear infinite;
+}
+.mission-banner:hover .mission-banner-track { animation-play-state: paused; }
+.mission-banner-copy {
+  flex: 0 0 auto;
+  margin: 0;
+  padding-right: 4rem;
+  white-space: nowrap;
+}
+@keyframes mission-banner-scroll {
+  to { transform: translateX(-50%); }
+}
+
 @media (max-width: 700px) {
   .container { width: min(100% - 32px, 1180px); }
   .site-status-inner {
@@ -324,4 +348,11 @@ button, input, textarea, select { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .mission-banner-track { width: 100%; animation: none; }
+  .mission-banner-copy {
+    padding: 0 16px;
+    text-align: center;
+    white-space: normal;
+  }
+  .mission-banner-copy[aria-hidden="true"] { display: none; }
 }

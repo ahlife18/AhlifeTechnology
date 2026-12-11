@@ -26,7 +26,7 @@ function CaseStudies() {
       title: 'AHlife Technologies LTD Website', 
       icon: '🏢',
       image: '/case-studies/ahlife-website.png',
-      desc: 'My company website with professional design, mobile responsiveness, and a lead capture form. Built with React and Framer Motion.',
+      desc: 'Our company website with professional design, mobile responsiveness, and a lead capture form. Built with React and Framer Motion.',
       result: 'Live & fully functional.'
     },
     {
@@ -35,6 +35,13 @@ function CaseStudies() {
       image: '/case-studies/database.png',
       desc: 'Managed Supabase database infrastructure for AgriHub Tech, with health monitoring and cloud hosting.',
       result: 'Production database online and healthy.'
+    },
+    {
+      title: 'Deployment',
+      icon: '🚀',
+      image: '/case-studies/deployment.png',
+      desc: 'Vercel production deployments for AHLIFE Technology and School Frontend.',
+      result: 'Latest AHLIFE Technology deployment is ready.'
     },
   ];
 
