@@ -25,9 +25,17 @@ function CaseStudies() {
     { 
       title: 'AHlife Technologies LTD Website', 
       icon: '🏢',
+      image: '/case-studies/ahlife-website.png',
       desc: 'My company website with professional design, mobile responsiveness, and a lead capture form. Built with React and Framer Motion.',
       result: 'Live & fully functional.'
-    }
+    },
+    {
+      title: 'Database',
+      icon: '🗄️',
+      image: '/case-studies/database.png',
+      desc: 'Managed Supabase database infrastructure for AgriHub Tech, with health monitoring and cloud hosting.',
+      result: 'Production database online and healthy.'
+    },
   ];
 
   return (
@@ -47,7 +55,11 @@ function CaseStudies() {
             whileHover={{ y: -5 }}
             style={styles.card}
           >
+            {c.image ? (
+            <img src={c.image} alt={`${c.title} project screenshot`} style={styles.image} />
+            ) : (
             <div style={styles.icon}>{c.icon}</div>
+          )}
             <h3 style={styles.cardTitle}>{c.title}</h3>
             <p style={styles.cardDesc}>{c.desc}</p>
             <p style={styles.resultLabel}><strong>Result:</strong> {c.result}</p>
@@ -87,6 +99,15 @@ const styles = {
     padding: '2.5rem',
     borderRadius: '20px',
     textAlign: 'left'
+  },
+  image: {
+    display: 'block',
+    width: '100%',
+    height: '200px',
+    objectFit: 'contain',
+    background: '#fff',
+    borderRadius: '12px',
+    marginBottom: '1.5rem'
   },
   icon: {
     fontSize: '3rem',
