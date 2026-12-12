@@ -6,7 +6,7 @@ function CaseStudies() {
       title: 'School Management System (SaaS)', 
       icon: '🏫',
       image: '/case-studies/school-management.png',
-      desc: 'Multi-tenant platform for schools to manage attendance, results, and parent communication. Built with React, Firebase, and Paystack integration.',
+      desc: 'Multi-tenant platform for schools to manage attendance, results, and parent communication. Built with React, supabase, and Paystack integration.',
       result: 'Live & onboarding first paying school.'
     },
     { 
@@ -34,21 +34,21 @@ function CaseStudies() {
       title: 'AHlife Technologies LTD Website', 
       icon: '🏢',
       image: '/case-studies/ahlife-website.png',
-      desc: 'Our company website with professional design, mobile responsiveness, and a lead capture form. Built with React and Framer Motion.',
+      desc: 'Our company website with professional design, mobile responsiveness, and a lead capture form.',
       result: 'Live & fully functional.'
     },
     {
       title: 'Database',
       icon: '🗄️',
       image: '/case-studies/database.png',
-      desc: 'Managed Supabase database infrastructure for AgriHub Tech, with health monitoring and cloud hosting.',
+      desc: 'Managed Supabase database infrastructure, with health monitoring and cloud hosting.',
       result: 'Production database online and healthy.'
     },
     {
       title: 'Deployment',
       icon: '🚀',
       image: '/case-studies/deployment.png',
-      desc: 'Vercel production deployments for AHLIFE Technology and School Frontend.',
+      desc: 'Successful Vercel production deployments.',
       result: 'Latest AHLIFE Technology deployment is ready.'
     },
   ];
