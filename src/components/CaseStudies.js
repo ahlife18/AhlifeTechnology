@@ -19,8 +19,16 @@ function CaseStudies() {
     { 
       title: 'SecureBank (Fintech Prototype)', 
       icon: '🏦',
+      image: '/case-studies/bank.png',
       desc: 'Realistic banking dashboard with OTP authentication, transaction history, and $1.5M balance display. Built with React and Node.js.',
       result: 'Demonstrated as proof-of-concept for investors.'
+    },
+    {
+      title: 'Agricultural Operating System',
+      icon: '🌾',
+      image: '/case-studies/agric.png',
+      desc: 'A centralised agricultural operations platform for managing farm activity, resources, and production data.',
+      result: 'AgriHub infrastructure operational and ready for growth.'
     },
     { 
       title: 'AHlife Technologies LTD Website', 
