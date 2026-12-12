@@ -138,12 +138,12 @@ button, input, textarea, select { font: inherit; }
 }
 
 @media (max-width: 900px) {
-  .site-nav { height: 72px !important; padding-inline: 16px !important; }
+  .site-nav { height: 108px !important; padding-inline: 16px !important; }
   .nav-toggle { display: block !important; }
   .nav-links {
     display: none !important;
     position: absolute;
-    top: 72px;
+    top: 108px;
     left: 0;
     right: 0;
     padding: 18px 16px 24px;

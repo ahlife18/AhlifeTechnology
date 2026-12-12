@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 
 function About() {
   const values = [
-    "Craft: we ship code and designs we are proud of. No shortcuts.",
+    "Craft: We write code and create designs we are proud of. No shortcuts, 100% Guaranted.",
     "Ownership: Your business problem becomes our problem and we solve it.",
     "Speed + Quality: we move fast without breaking things, we are reliable.",
     "Radical Transparency: Weekly demos, clear pricing, no surprises.",
-    "Impact First: If it doesn't move a business metric, I don't build it."
+    "Impact First: If it doesn't move a business metric, we don't build it."
   ];
 
   return (
@@ -44,9 +44,9 @@ function About() {
         <p style={styles.text}>
           AHlife Technologies LTD was started because we saw a gap: African businesses need software that 
           actually works for them, not just "off-the-shelf" tools that don't understand their realities. 
-          As a full-stack developer with 6+ years of experience building custom platforms for clients 
+          As a full-stack developer Company with 6+ years of experience building custom platforms for clients 
           across Nigeria and beyond. From school management systems to banking prototypes to 
-          e-commerce platforms, we have built real, live, working software.
+          e-commerce platforms, to agricultural solutions, we have built real, live, working software.
         </p>
       </motion.div>
 
@@ -60,9 +60,9 @@ function About() {
       >
         <h2 style={styles.sectionTitle}>Our Mission</h2>
         <p style={styles.text}>
-          At AHlife Technologies LTD, our mission is to empower African businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
+          At AHlife Technologies LTD, our mission is to empower All businesses with custom software that drives efficiency, revenue, and sustainable job creation. We believe that technology should not be a luxury reserved for large corporations it should be an accessible, powerful tool that enables every entrepreneur, small business owner, and founder to compete on a global scale.
 
-          We exist to bridge the gap between raw ideas and operational excellence. We don't just build websites or mobile apps, we build digital infrastructure that transforms how businesses think, operate, and grow. From a single corner shop in Lagos to a logistics fleet in Lagos, our goal is to provide software that not only solves today's problems but anticipates tomorrow's opportunities. We are committed to delivering technology that is fast, secure, and deeply aligned with the unique cultural and operational realities of the African market.
+          We exist to bridge the gap between raw ideas and operational excellence. We don't just build websites or mobile apps, we build digital infrastructure that transforms how businesses think, operate, and grow. From a single corner shop in Ibadan to a logistics fleet in Lagos, our goal is to provide software that not only solves today's problems but anticipates tomorrow's opportunities. We are committed to delivering technology that is fast, secure, and deeply aligned with the unique cultural and operational realities of the World's market.
         </p>
       </motion.div>
 
@@ -76,7 +76,7 @@ function About() {
       >
         <h2 style={styles.sectionTitle}>Our Vision</h2>
         <p style={styles.text}>
-          To be the most trusted product engineering partner in Africa by 2030. We envision a future where African businesses no longer depend on foreign software that fails to understand local nuances. Instead, we see a thriving ecosystem of homegrown tech companies built on software engineered right here on the continent.
+          To be the most trusted Software product engineering partner in Africa by 2030. We envision a future where African businesses no longer depend on foreign software that fails to understand local nuances. Instead, we see a thriving ecosystem of homegrown tech companies built on software engineered right here on the continent.
 
           We see a future where a founder in Abuja can launch a SaaS product that serves users in London, Nairobi, and New York without leaving their desk. We see a generation of entrepreneurs who view technology as their greatest competitive advantage, not as a cost center. We see a continent where innovation is not imported but exported. By 2030, AHlife Technologies LTD will not just be a company; we will be a movement that has sparked a new era of digital entrepreneurship across Africa and beyond.
         </p>

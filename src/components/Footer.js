@@ -12,7 +12,9 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_DISPLAY,
-  WHATSAPP_URL
+  WHATSAPP_URL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL
 } from '../constants/contactDetails';
 
 function Footer() {
@@ -71,6 +73,28 @@ function Footer() {
             <h3 style={styles.brandName}>AHLIFE TECHNOLOGIES LTD</h3>
           </div>
           <p style={styles.brandDesc}>Building software that grows with you.</p>
+          <div style={styles.socialLinks} aria-label="Social media links">
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow AHlife Technologies on Facebook"
+              title="Facebook"
+              style={styles.socialLink}
+            >
+              f
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow AHlife Technologies on Instagram"
+              title="Instagram"
+              style={styles.socialLink}
+            >
+              ig
+            </a>
+          </div>
         </motion.div>
         <motion.div className="footer-links" style={styles.linkSection} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <Link to="/" style={styles.link}>Home</Link>
@@ -193,6 +217,28 @@ const styles = {
   brandDesc: {
     fontSize: '0.9rem',
     opacity: 0.8
+  },
+  socialLinks: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.65rem',
+    marginTop: '0.75rem'
+  },
+  socialLink: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '38px',
+    height: '38px',
+    border: '1px solid rgba(255,255,255,0.22)',
+    borderRadius: '50%',
+    color: '#fff',
+    background: 'rgba(255,255,255,0.08)',
+    textDecoration: 'none',
+    fontSize: '0.82rem',
+    fontWeight: '900',
+    textTransform: 'uppercase',
+    transition: 'background 0.2s ease, transform 0.2s ease'
   },
   linkSection: {
     display: 'flex',

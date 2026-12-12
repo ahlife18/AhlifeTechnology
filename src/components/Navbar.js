@@ -234,7 +234,7 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: '82px',
+    height: '118px',
     padding: '0 max(24px, calc((100% - 1180px) / 2))',
     background: '#071426',
     color: '#fff',
@@ -246,16 +246,18 @@ const styles = {
   },
   logoLink: {
     display: 'flex',
-    alignItems: 'center',
-    gap: '12px',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: '2px',
     textDecoration: 'none',
     color: '#fff'
   },
   logoImage: {
-    height: '46px',
-    width: '46px',
-    borderRadius: '8px',
-    objectFit: 'contain'
+    display: 'block',
+    height: '68px',
+    width: '180px',
+    objectFit: 'contain',
+    objectPosition: 'left center'
   },
   logoText: {
     fontSize: '1.05rem',
