@@ -14,7 +14,8 @@ import {
   CONTACT_PHONE_DISPLAY,
   WHATSAPP_URL,
   FACEBOOK_URL,
-  INSTAGRAM_URL
+  INSTAGRAM_URL,
+  LINKEDIN_URL
 } from '../constants/contactDetails';
 
 function Footer() {
@@ -82,7 +83,9 @@ function Footer() {
               title="Facebook"
               style={styles.socialLink}
             >
-              f
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.7 22v-9h3l.45-3.5H13.7V7.28c0-1.01.28-1.7 1.74-1.7h1.86V2.42a25 25 0 0 0-2.71-.14c-2.68 0-4.52 1.64-4.52 4.65V9.5H7.04V13h3.03v9h3.63Z" />
+              </svg>
             </a>
             <a
               href={INSTAGRAM_URL}
@@ -92,7 +95,23 @@ function Footer() {
               title="Instagram"
               style={styles.socialLink}
             >
-              ig
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Connect with AHlife Technologies on LinkedIn"
+              title="LinkedIn"
+              style={styles.socialLink}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5.37 8.23H1.93V22h3.44V8.23ZM3.65 2A2 2 0 1 0 3.65 6a2 2 0 0 0 0-4ZM22 14.1c0-4.14-2.21-6.07-5.16-6.07a5 5 0 0 0-4.5 2.48V8.23H8.9V22h3.44v-6.81c0-1.8.34-3.54 2.57-3.54 2.2 0 2.23 2.06 2.23 3.66V22H22v-7.9Z" />
+              </svg>
             </a>
           </div>
         </motion.div>
@@ -217,28 +236,6 @@ const styles = {
   brandDesc: {
     fontSize: '0.9rem',
     opacity: 0.8
-  },
-  socialLinks: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.65rem',
-    marginTop: '0.75rem'
-  },
-  socialLink: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '38px',
-    height: '38px',
-    border: '1px solid rgba(255,255,255,0.22)',
-    borderRadius: '50%',
-    color: '#fff',
-    background: 'rgba(255,255,255,0.08)',
-    textDecoration: 'none',
-    fontSize: '0.82rem',
-    fontWeight: '900',
-    textTransform: 'uppercase',
-    transition: 'background 0.2s ease, transform 0.2s ease'
   },
   linkSection: {
     display: 'flex',
