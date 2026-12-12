@@ -5,7 +5,7 @@ function CaseStudies() {
     { 
       title: 'School Management System (SaaS)', 
       icon: '🏫',
-      
+      image: '/case-studies/school-management.png',
       desc: 'Multi-tenant platform for schools to manage attendance, results, and parent communication. Built with React, Firebase, and Paystack integration.',
       result: 'Live & onboarding first paying school.'
     },

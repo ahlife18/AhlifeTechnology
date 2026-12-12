@@ -111,6 +111,8 @@ const styles = {
     width: '100%'
   },
   founderPhoto: {
+    display: 'flex',
+    justifyContent: 'center',
     margin: '0 auto 2rem'
   },
   founderImage: {
